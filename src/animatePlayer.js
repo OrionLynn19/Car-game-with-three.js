@@ -33,7 +33,7 @@ export function animatePlayer() {
 
         player.position.x = THREE.MathUtils.lerp(startX, endX, progress) ;
         player.position.y = THREE.MathUtils.lerp(startY, endY, progress) ;
-        player.position.z = Math.sin(progress * Math.PI)  * 8 ; 
+        player.children[0].position.z = Math.sin(progress * Math.PI)  * 8 ; 
     }
     function setRotation (progress) {
         let endRotation = 0 ; 
@@ -42,8 +42,8 @@ export function animatePlayer() {
         if(storeQueue[0] === "backward") endRotation = Math.PI ;
         if(storeQueue[0] === "forward") endRotation = 0 ;
 
-        player.rotation.z = THREE.MathUtils.lerp (
-            player.rotation.z, 
+        player.children[0].rotation.z = THREE.MathUtils.lerp (
+            player.children[0].rotation.z, 
             endRotation,
             progress
         );

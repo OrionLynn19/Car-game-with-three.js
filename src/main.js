@@ -14,7 +14,7 @@ scene.add(player);
 scene.add(map); 
 
 const camera = Camera();
-scene.add(camera);
+player.add(camera); 
 
 
 
@@ -22,7 +22,8 @@ const ambientLight = new THREE.AmbientLight();
 scene.add(ambientLight);
 
 const dirLight = DirectionalLight(); 
-scene.add(dirLight);
+dirLight.target = player  ; 
+player.add(dirLight);
 
 
 initializeGame(); 
