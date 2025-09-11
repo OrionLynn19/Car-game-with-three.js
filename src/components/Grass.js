@@ -9,8 +9,11 @@ export function Grass(rowIndex) {
         new THREE.BoxGeometry ( tilePerRow * tileSize, tileSize, 3),
         new THREE.MeshLambertMaterial({color: 0xbaf455})
     );
-    foundation.position.z = 1.5 ; 
+    foundation.position.z = 1.5 ;
+    foundation.receiveShadow = true ; 
     grass.add(foundation);
+     
+
 
     return grass ; 
 }

@@ -2,7 +2,11 @@ import * as THREE from 'three';
 import { Renderer } from './components/Renderer.js';
 import { Camera } from './components/Camera.js';
 import { player } from './components/Player.js'; 
+import { DirectionalLight } from './components/DirectionalLight.js'; 
 import { map, initializeMap } from './components/Map.js'; 
+import  { animateVehicles }  from './animateVehicles.js'; 
+import {animatePlayer} from './animatePlayer.js';
+import  './collectUserInput.js';
 import "./style.css";
 
 const scene = new THREE.Scene();
@@ -17,8 +21,7 @@ scene.add(camera);
 const ambientLight = new THREE.AmbientLight();
 scene.add(ambientLight);
 
-const dirLight = new THREE.DirectionalLight();
-dirLight.position.set(-100,100, 200 );
+const dirLight = DirectionalLight(); 
 scene.add(dirLight);
 
 
@@ -30,4 +33,10 @@ function initializeGame() {
 
 
 const renderer = Renderer();
-renderer.render(scene, camera);
+renderer.setAnimationLoop(animation) ;
+
+function animation() {
+    animateVehicles () ; 
+    animatePlayer(); 
+    renderer.render(scene, camera ) ; 
+}

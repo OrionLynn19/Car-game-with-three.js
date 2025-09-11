@@ -10,7 +10,28 @@ function Player() {
             flatShading : true,
         })
     )
+  
     body.position.z = 10 ; 
-
+    body.castShadow = true;
+    body.receiveShadow = true; 
     return body ;
 }
+export const position = {
+    currentRow : 0 ,
+    currentTile : 0  
+};
+
+export const storeQueue = [];
+
+export function insertMove(direction) {
+    storeQueue.push(direction); 
+}
+
+export function queueMove() {
+    const direction = storeQueue.shift(); 
+
+    if(direction === "forward") position.currentRow  += 1 ; 
+    if (direction === "backward") position.currentRow -= 1 ; 
+    if ( direction === "left") position.currentTile -= 1 ; 
+    if ( direction === "right") position.currentTile += 1 ;
+}  
