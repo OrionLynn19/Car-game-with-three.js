@@ -1,6 +1,6 @@
 import * as THREE from 'three'; 
 import { endsUpInValidPosition } from '../utilities/endsUpInValidPosition';
-import { metadata as rows, addRows } from './Map';
+import { metadata as rows, addRows } from './Map.js';
 
 export const player = Player(); 
 
@@ -41,6 +41,18 @@ export const position = {
 
 export const storeQueue = [];
 
+export function initializePlayer() {
+    player.position.x = 0;
+    player.position.y = 0 ;
+    player.children[0].position.z = 0 ; 
+
+    position.currentRow = 0 ; 
+    position.currentTile = 0 ;
+
+    storeQueue.length = 0 ;
+}
+
+
 export function insertMove(direction) {
     const canMove = endsUpInValidPosition(
         { 
@@ -62,4 +74,7 @@ export function queueMove() {
     if ( direction === "right") position.currentTile += 1 ;
 
     if (position.currentRow > rows.length - 5) addRows();
+
+    const score = document.getElementById("points");
+    if (score) score.innerText = position.currentRow.toString() ; 
 }  

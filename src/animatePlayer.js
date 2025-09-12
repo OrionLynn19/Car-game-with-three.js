@@ -1,10 +1,13 @@
 import * as THREE from "three" ; 
-import { storeQueue, queueMove , player , position  } from "./components/Player";
+import { storeQueue, queueMove , player , position  } from "./components/Player.js";
 import { tileSize } from "./constant.js";
+import { isGameOver } from './hit.js';
 
 const moveClock = new THREE.Clock();
 
 export function animatePlayer() {
+    if (isGameOver()) return; // Stop animation if game is over
+
     if(!storeQueue.length) return ; 
 
     if(!moveClock.running) moveClock.start() ;

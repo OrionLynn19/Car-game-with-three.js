@@ -1,3 +1,8 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lacquer&display=swap');
+
+
+
 body {
   margin: 0;
   display: flex;
@@ -30,3 +35,37 @@ body {
   #controls button:first-of-type {
     grid-column: 1/-1 ;
   }
+#points {
+  position : absolute; 
+  top : 40 px ; 
+  left : 22 px ; 
+  font-size : 3em;
+  color : black ;
+}
+#result-container {
+  position: absolute;
+  top: 0;
+  min-width:  100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden; 
+}
+
+#result {
+  display: flex ;
+  flex-direction: column ; 
+  align-items: center;
+  background-color: white ;
+  padding : 20px ;
+}
+
+#restart  {
+    background-color: red;
+    padding: 20px 50px 20px 50px;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+  }
+

@@ -13,7 +13,7 @@ document.getElementById("left")
 document.getElementById("right")
   ?.addEventListener("click", () => insertMove("right")  ) ;
 
-
+// Add keyboard event listeners
 document.addEventListener("keydown", (event) => {
   switch(event.key.toLowerCase()) {
     case 'w':
@@ -28,5 +28,5 @@ document.addEventListener("keydown", (event) => {
     case 'd':
       insertMove("right");
       break;
-  } 
+  }
 });
